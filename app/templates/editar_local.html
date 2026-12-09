@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Local</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='locais.css') }}">
+</head>
+<body>
+    <h1>Editar Local</h1>
+    <form method="POST">
+        <p>Nome: <input type="text" name="nome" value="{{ local.nome }}" required></p>
+        <p>Zona: <input type="text" name="zona" value="{{ local.zona }}" required></p>
+        <p>Descrição:<br><textarea name="descricao" required>{{ local.descricao }}</textarea></p>
+        <button type="submit">Guardar Alterações</button>
+        <a href="{{ url_for('gerir_locais') }}">Cancelar</a>
+    </form>
+</body>
+</html>

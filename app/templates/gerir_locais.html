@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestão de Locais</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='locais.css') }}">
+</head>
+<body>
+    <h1>Gestão de Locais</h1>
+    <nav><p><a href="{{ url_for('index') }}">Início</a> | <a href="{{ url_for('locais') }}">Locais a Visitar</a> | <b>Gerir Locais</b></p></nav>
+    <hr>
+    <h2>Adicionar Local</h2>
+    <form method="POST">
+        <p>Nome: <input type="text" name="nome" required></p>
+        <p>Zona: <input type="text" name="zona" required></p>
+        <p>Descrição:<br><textarea name="descricao" required></textarea></p>
+        <button type="submit">Guardar Local</button>
+    </form>
+    <hr>
+    <h2>Lista de Locais</h2>
+    <table border="1" cellpadding="8">
+        <thead><tr><th>Nome</th><th>Zona</th><th>Descrição</th><th>Ações</th></tr></thead>
+        <tbody>
+            {% for local in locais %}
+            <tr>
+                <td>{{ local.nome }}</td>
+                <td>{{ local.zona }}</td>
+                <td>{{ local.descricao }}</td>
+                <td>
+                    <a href="{{ url_for('editar_local', id=local.id) }}"><button type="button">Editar</button></a>
+                    <form action="{{ url_for('apagar_local', id=local.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" onclick="return confirm('Apagar este local?');">Apagar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
